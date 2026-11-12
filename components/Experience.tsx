@@ -1,7 +1,17 @@
 import { experience } from "@/lib/data";
+import MobileDisclosure from "./MobileDisclosure";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { Briefcase, Check, MapPin } from "./icons";
+
+function Bullet({ children }: { children: string }) {
+  return (
+    <li className="flex items-start gap-3 text-sm leading-relaxed text-slate-400">
+      <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400/70" />
+      <span>{children}</span>
+    </li>
+  );
+}
 
 export default function Experience() {
   return (
@@ -51,16 +61,24 @@ export default function Experience() {
                   <p className="mt-6 text-sm text-slate-400">{job.summary}</p>
 
                   <ul className="mt-4 space-y-2.5">
-                    {job.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-3 text-sm leading-relaxed text-slate-400"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400/70" />
-                        <span>{bullet}</span>
-                      </li>
+                    {job.bullets.slice(0, 3).map((bullet) => (
+                      <Bullet key={bullet}>{bullet}</Bullet>
                     ))}
                   </ul>
+
+                  {job.bullets.length > 3 ? (
+                    <MobileDisclosure
+                      label="Read more experience"
+                      lessLabel="Show less"
+                      buttonClassName="mt-4"
+                    >
+                      <ul className="mt-2.5 space-y-2.5">
+                        {job.bullets.slice(3).map((bullet) => (
+                          <Bullet key={bullet}>{bullet}</Bullet>
+                        ))}
+                      </ul>
+                    </MobileDisclosure>
+                  ) : null}
 
                   <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/5 pt-5">
                     <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-600">

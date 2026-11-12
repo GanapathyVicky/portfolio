@@ -44,15 +44,15 @@ Important:
 
 ## Resume
 
-The `/resume` route is a light, print-friendly version of the resume. The Hero and Navbar buttons download `public/Ganapathy-Sundaram-G-Resume.pdf`, and the resume page also has a **Download PDF** button.
+The `/resume` route is a light, print-friendly version of the resume. The Hero, Navbar, and resume-page buttons download `public/Ganapathy-Sundaram-G-Resume.pdf`, the curated one-page resume.
 
-After editing `lib/data.ts`, regenerate the PDF:
+After editing `lib/data.ts`, you can regenerate the optional online version:
 
 ```bash
 npm run resume:pdf
 ```
 
-The generated file is committed with the project so it is available on Vercel.
+That writes `public/resume-online.pdf` and does not overwrite the curated resume.
 
 ## Deploy to GitHub and Vercel
 
@@ -106,9 +106,10 @@ components/
 lib/
   data.ts              Single source of truth for content
 scripts/
-  generate-resume.ts   Builds the downloadable PDF from lib/data.ts
+  generate-resume.ts   Builds the optional online PDF from lib/data.ts
 public/
-  Ganapathy-Sundaram-G-Resume.pdf
+  Ganapathy-Sundaram-G-Resume.pdf   Curated downloadable resume
+  resume-online.pdf                 Generated from lib/data.ts
 ```
 
 ## Notes

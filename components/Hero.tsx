@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowRight,
   Download,
+  Eye,
   GitHub,
   LinkedIn,
   Mail,
@@ -63,14 +64,32 @@ export default function Hero() {
                   View Projects
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
-                <a
-                  href={siteConfig.resumePdf}
-                  download
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-cyan-400/40 hover:bg-white/[0.06] hover:text-white"
+                <div
+                  role="group"
+                  aria-label="Resume actions"
+                  className="inline-flex items-center overflow-hidden rounded-full border border-white/15 bg-white/[0.03] text-sm font-medium text-slate-200 transition hover:border-cyan-400/40"
                 >
-                  <Download className="h-4 w-4" />
-                  Download Resume
-                </a>
+                  <span className="pl-4 pr-2">Resume</span>
+                  <a
+                    href={siteConfig.resumePdf}
+                    download
+                    className="flex h-11 w-11 items-center justify-center border-l border-white/10 text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+                    aria-label="Download resume"
+                    title="Download resume"
+                  >
+                    <Download className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={siteConfig.resumePdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-11 w-11 items-center justify-center border-l border-white/10 text-cyan-200 transition hover:bg-cyan-400/10 hover:text-white"
+                    aria-label="View resume in a new tab"
+                    title="View resume"
+                  >
+                    <Eye className="h-4 w-4" />
+                  </a>
+                </div>
               </div>
             </Reveal>
 
@@ -111,7 +130,7 @@ export default function Hero() {
           <Reveal delay={180} className="relative">
             <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-cyan-500/10 via-transparent to-indigo-500/10 blur-2xl" />
             <div className="relative rounded-2xl border border-white/10 bg-[#070b14]/90 shadow-2xl shadow-cyan-500/5 backdrop-blur">
-              <div className="flex items-center gap-2 border-b border-white/5 px-5 py-3">
+              <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3 sm:px-5">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
@@ -123,10 +142,14 @@ export default function Hero() {
                 </span>
               </div>
 
-              <pre className="overflow-x-auto p-5 font-mono text-[12px] leading-relaxed text-slate-300 sm:p-6 sm:text-[13px]">
+              <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-slate-300 sm:p-6 sm:text-[13px]">
                 <code>
                   <span className="text-slate-500">
-                    {"// currently building with TypeScript + Prisma"}
+                    {"// currently building with"}
+                  </span>
+                  {"\n"}
+                  <span className="text-slate-500">
+                    {"// TypeScript + Prisma"}
                   </span>
                   {"\n"}
                   <span className="text-indigo-300">const</span>{" "}
@@ -163,21 +186,9 @@ export default function Hero() {
                   <span className="text-slate-500">,</span>
                   {"\n"}
                   {"  "}
-                  <span className="text-sky-300">language</span>
-                  <span className="text-slate-500">:</span>{" "}
-                  <span className="text-emerald-300">{"'TypeScript'"}</span>
-                  <span className="text-slate-500">,</span>
-                  {"\n"}
-                  {"  "}
                   <span className="text-sky-300">runtime</span>
                   <span className="text-slate-500">:</span>{" "}
                   <span className="text-emerald-300">{"'Node.js'"}</span>
-                  <span className="text-slate-500">,</span>
-                  {"\n"}
-                  {"  "}
-                  <span className="text-sky-300">orm</span>
-                  <span className="text-slate-500">:</span>{" "}
-                  <span className="text-emerald-300">{"'Prisma ORM'"}</span>
                   <span className="text-slate-500">,</span>
                   {"\n"}
                   {"  "}
@@ -197,7 +208,7 @@ export default function Hero() {
                 </code>
               </pre>
 
-              <div className="flex items-center justify-between border-t border-white/5 px-5 py-3">
+              <div className="flex items-center justify-between border-t border-white/5 px-4 py-3 sm:px-5">
                 <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-slate-500">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   compiled successfully

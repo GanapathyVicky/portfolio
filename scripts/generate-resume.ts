@@ -12,7 +12,7 @@ import {
 const outputPath = path.join(
   process.cwd(),
   "public",
-  "Ganapathy-Sundaram-G-Resume.pdf",
+  "resume-online.pdf",
 );
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -192,6 +192,8 @@ for (const item of education) {
 const range = doc.bufferedPageRange();
 for (let index = range.start; index < range.start + range.count; index += 1) {
   doc.switchToPage(index);
+  const originalBottom = doc.page.margins.bottom;
+  doc.page.margins.bottom = 0;
   doc
     .font("Helvetica")
     .fontSize(7.5)
@@ -202,6 +204,7 @@ for (let index = range.start; index < range.start + range.count; index += 1) {
       doc.page.height - 28,
       { width: contentWidth, align: "center", lineBreak: false },
     );
+  doc.page.margins.bottom = originalBottom;
 }
 
 stream.on("finish", () => {

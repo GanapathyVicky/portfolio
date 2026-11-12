@@ -1,4 +1,5 @@
 import { projects, siteConfig } from "@/lib/data";
+import MobileDisclosure from "./MobileDisclosure";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import {
@@ -135,73 +136,79 @@ export default function Projects() {
           </Reveal>
         ) : null}
 
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {rest.map((project, index) => (
-            <Reveal key={project.slug} delay={index * 90}>
-              <article className="card-hover group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300/80">
-                      {project.badge}
-                    </span>
-                    <h3 className="mt-2 text-lg font-semibold text-white">
-                      {project.title}
-                    </h3>
-                    <p className="mt-0.5 font-mono text-[11px] text-slate-500">
-                      {project.subtitle}
-                    </p>
+        <MobileDisclosure
+          label="See more projects"
+          lessLabel="Show less projects"
+          buttonClassName="mt-4"
+        >
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {rest.map((project, index) => (
+              <Reveal key={project.slug} delay={index * 90}>
+                <article className="card-hover group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300/80">
+                        {project.badge}
+                      </span>
+                      <h3 className="mt-2 text-lg font-semibold text-white">
+                        {project.title}
+                      </h3>
+                      <p className="mt-0.5 font-mono text-[11px] text-slate-500">
+                        {project.subtitle}
+                      </p>
+                    </div>
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 transition group-hover:border-cyan-400/30 group-hover:text-cyan-300">
+                      <Code className="h-4 w-4" />
+                    </div>
                   </div>
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 transition group-hover:border-cyan-400/30 group-hover:text-cyan-300">
-                    <Code className="h-4 w-4" />
+
+                  <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                    {project.description}
+                  </p>
+
+                  <ul className="mt-4 space-y-2">
+                    {project.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2.5 text-[13px] leading-relaxed text-slate-500"
+                      >
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-400/60" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {project.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-slate-500"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
-                </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                  {project.description}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {project.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex items-start gap-2.5 text-[13px] leading-relaxed text-slate-500"
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs font-medium text-cyan-300 transition hover:text-white"
                     >
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-400/60" />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-slate-500"
-                    >
-                      {tech}
+                      View on GitHub
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs text-slate-600">
+                      Private repository
                     </span>
-                  ))}
-                </div>
-
-                {project.href ? (
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs font-medium text-cyan-300 transition hover:text-white"
-                  >
-                    View on GitHub
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                ) : (
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs text-slate-600">
-                    Private repository
-                  </span>
-                )}
-              </article>
-            </Reveal>
-          ))}
-        </div>
+                  )}
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </MobileDisclosure>
 
         <Reveal delay={120}>
           <div className="mt-8 flex justify-center">

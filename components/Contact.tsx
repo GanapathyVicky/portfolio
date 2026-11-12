@@ -11,6 +11,7 @@ import {
   LinkedIn,
   Mail,
   MapPin,
+  Phone,
 } from "./icons";
 
 export default function Contact() {
@@ -49,8 +50,8 @@ export default function Contact() {
                 </h2>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-slate-400">
                   I&apos;m open to full-stack engineering roles and interesting
-                  backend problems. The fastest way to reach me is email — I
-                  usually reply within a day.
+                  backend problems. The fastest way to reach me is email or
+                  phone — I usually reply within a day.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -69,21 +70,21 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="glass rounded-2xl p-5 sm:p-6">
+              <div className="glass min-w-0 rounded-2xl p-5 sm:p-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
                   Email
                 </p>
-                <div className="mt-2 flex items-center justify-between gap-3">
+                <div className="mt-2 flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="truncate font-mono text-sm text-cyan-100 transition hover:text-white"
+                    className="min-w-0 break-all font-mono text-[11px] leading-relaxed text-cyan-100 transition hover:text-white sm:text-sm"
                   >
                     {siteConfig.email}
                   </a>
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition hover:border-cyan-400/40 hover:text-cyan-200"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center self-end rounded-lg border border-white/10 text-slate-400 transition hover:border-cyan-400/40 hover:text-cyan-200 sm:self-auto"
                     aria-label={copied ? "Email copied" : "Copy email address"}
                   >
                     {copied ? (
@@ -96,30 +97,46 @@ export default function Contact() {
 
                 <div className="mt-5 space-y-1 border-t border-white/5 pt-4">
                   <a
+                    href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                    className="group flex min-w-0 items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-white/5"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-cyan-300" />
+                    <span className="shrink-0 text-sm text-slate-300">
+                      Phone
+                    </span>
+                    <span className="ml-auto truncate font-mono text-[11px] text-slate-500 transition group-hover:text-cyan-200 sm:text-xs">
+                      {siteConfig.phone}
+                    </span>
+                  </a>
+                  <a
                     href={siteConfig.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-white/5"
+                    className="group flex min-w-0 items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-white/5"
                   >
-                    <LinkedIn className="h-4 w-4 text-slate-400 transition group-hover:text-cyan-300" />
-                    <span className="text-sm text-slate-300">LinkedIn</span>
-                    <span className="ml-auto font-mono text-[11px] text-slate-600">
+                    <LinkedIn className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-cyan-300" />
+                    <span className="shrink-0 text-sm text-slate-300">
+                      LinkedIn
+                    </span>
+                    <span className="ml-auto hidden truncate font-mono text-[11px] text-slate-600 sm:inline">
                       /in/ganapathy-sundaram-g
                     </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-slate-600 transition group-hover:text-cyan-300" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-600 transition group-hover:text-cyan-300" />
                   </a>
                   <a
                     href={siteConfig.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-white/5"
+                    className="group flex min-w-0 items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-white/5"
                   >
-                    <GitHub className="h-4 w-4 text-slate-400 transition group-hover:text-cyan-300" />
-                    <span className="text-sm text-slate-300">GitHub</span>
-                    <span className="ml-auto font-mono text-[11px] text-slate-600">
+                    <GitHub className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-cyan-300" />
+                    <span className="shrink-0 text-sm text-slate-300">
+                      GitHub
+                    </span>
+                    <span className="ml-auto hidden truncate font-mono text-[11px] text-slate-600 sm:inline">
                       Code & projects
                     </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-slate-600 transition group-hover:text-cyan-300" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-600 transition group-hover:text-cyan-300" />
                   </a>
                   <div className="flex items-center gap-3 px-2 py-2.5">
                     <MapPin className="h-4 w-4 text-slate-400" />
