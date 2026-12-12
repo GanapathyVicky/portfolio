@@ -101,7 +101,7 @@ export const experience = [
     role: "Software Engineer",
     company: "Torus Innovations",
     location: "Tirunelveli, Tamil Nadu",
-    period: "Jul 2024 — Present",
+    period: "Jul 2024 — Oct 2026",
     summary: "Full-stack engineer on a low-code application platform.",
     bullets: [
       "Built dynamic, JSON-config-driven React JS and Next.js components with automated form generation and validation for a low-code platform used across internal product workflows.",
